@@ -8,6 +8,7 @@ Usage:
   python manage_state.py update-status <state_file> <source_name> <status>
   python manage_state.py list-pending <state_file>
   python manage_state.py cleanup <state_file> <sources_dir> <extracted_dir>
+  python manage_state.py purge-completed <state_file>
   python manage_state.py reset-state <state_file>
   python manage_state.py reset-vault <state_file> <vault_dir>
   python manage_state.py reset-all <state_file> <vault_dir> <sources_dir> <extracted_dir>
@@ -221,15 +222,14 @@ def reset_all(state_file: str, vault_dir: str, sources_dir: str, extracted_dir: 
 
 
 def cleanup_completed(state: dict, sources_dir: str, extracted_dir: str) -> list:
-    """Remove source and extracted files for all completed sources. Returns list of cleaned files."""
+    """Remove source and extracted files for completed sources, then purge their state records."""
     cleaned = []
     src_path = Path(sources_dir)
     ext_path = Path(extracted_dir)
 
-    for s in state["sources"]:
-        if s["status"] != "completed":
-            continue
+    completed = [s for s in state["sources"] if s["status"] == "completed"]
 
+    for s in completed:
         source_file = src_path / s["name"]
         extracted_file = ext_path / f"{Path(s['name']).stem}.md"
 
@@ -241,15 +241,40 @@ def cleanup_completed(state: dict, sources_dir: str, extracted_dir: str) -> list
             extracted_file.unlink()
             removed.append(str(extracted_file))
 
-        if removed:
-            cleaned.append({"source": s["name"], "removed": removed})
-            state["processing_log"].append({
-                "source": s["name"],
-                "status": "cleaned",
-                "timestamp": datetime.now().isoformat(),
-            })
+        cleaned.append({
+            "source": s["name"],
+            "course": s["course"],
+            "topics": s.get("topics", []),
+            "removed_files": removed,
+        })
+
+    # Purge completed entries from sources list
+    state["sources"] = [s for s in state["sources"] if s["status"] != "completed"]
+
+    # Trim processing log — keep only entries for remaining (non-completed) sources
+    remaining_names = {s["name"] for s in state["sources"]}
+    state["processing_log"] = [
+        log for log in state["processing_log"]
+        if log.get("source") in remaining_names
+    ]
 
     return cleaned
+
+
+def purge_completed(state: dict) -> int:
+    """Remove completed source records and their log entries from state. No files deleted."""
+    completed = [s for s in state["sources"] if s["status"] == "completed"]
+    count = len(completed)
+
+    state["sources"] = [s for s in state["sources"] if s["status"] != "completed"]
+
+    remaining_names = {s["name"] for s in state["sources"]}
+    state["processing_log"] = [
+        log for log in state["processing_log"]
+        if log.get("source") in remaining_names
+    ]
+
+    return count
 
 
 def show_state(state: dict):
@@ -328,10 +353,25 @@ def main():
             print("Nothing to clean up.")
         else:
             for c in cleaned:
-                print(f"  Cleaned: {c['source']}")
-                for r in c["removed"]:
-                    print(f"    removed: {r}")
-            print(f"\n{len(cleaned)} source(s) cleaned.")
+                print(f"  Cleaned: {c['source']} (course: {c['course']})")
+                for r in c["removed_files"]:
+                    print(f"    removed file: {r}")
+                if c["topics"]:
+                    print(f"    topics created: {', '.join(c['topics'])}")
+            print(f"\n{len(cleaned)} source(s) cleaned + purged from state.")
+    elif cmd == "purge-completed":
+        state = load_state(state_file)
+        if state is None:
+            print("No state file found.")
+            sys.exit(1)
+        count = purge_completed(state)
+        save_state(state_file, state)
+        if count == 0:
+            print("No completed sources to purge.")
+        else:
+            print(f"Purged {count} completed source record(s) from state.")
+            print(f"Remaining sources: {len(state['sources'])}")
+            print(f"Log entries remaining: {len(state['processing_log'])}")
     elif cmd == "reset-state":
         reset_state(state_file)
     elif cmd == "reset-vault":

@@ -84,8 +84,11 @@ python notes-collector/scripts/manage_state.py add-source vault-state.json "lect
 # Mark a source as completed
 python notes-collector/scripts/manage_state.py update-status vault-state.json "lecture-5.pdf" "completed"
 
-# Clean up completed source/extracted files
+# Clean up completed source/extracted files + purge state records
 python notes-collector/scripts/manage_state.py cleanup vault-state.json sources/ extracted/
+
+# Purge completed records from state only (no file deletion)
+python notes-collector/scripts/manage_state.py purge-completed vault-state.json
 
 # Reset state only (clears tracking, keeps vault)
 python notes-collector/scripts/manage_state.py reset-state vault-state.json
@@ -109,7 +112,8 @@ notes-collector/
 ├── notes-collector/
 │   ├── scripts/
 │   │   ├── extract.py               ← MarkItDown wrapper
-│   │   └── manage_state.py          ← State tracking + cleanup
+│   │   ├── manage_state.py          ← State tracking + cleanup
+│   │   └── validate.py              ← Quality scoring + model comparison
 │   └── references/
 │       ├── vault-structure.md        ← Vault layout conventions
 │       └── note-template.md          ← Topic note template
@@ -164,6 +168,74 @@ This agent also works with local models (LM Studio, Ollama, etc.):
 4. Let the model generate vault `.md` files as output
 
 Recommended models: Gemma 4 27B, Llama 3.3 70B, Qwen 3 32B
+
+## Comparing Models (Validation Metrics)
+
+Compare extraction quality between a cheap model (Haiku/Gemma) and an expensive one (Opus/Sonnet) using the built-in scoring system.
+
+### Score the Current Vault
+
+```bash
+# Human-readable report
+python notes-collector/scripts/validate.py score vault/
+
+# Machine-readable JSON
+python notes-collector/scripts/validate.py score vault/ --json
+```
+
+Outputs a composite score (0-100) per topic file, covering:
+
+| Metric | Weight | What it checks |
+|--------|--------|----------------|
+| Frontmatter completeness | 20% | All 6 required YAML fields present |
+| Template compliance | 25% | Has Overview, Key Concepts, Important Points, Related Topics |
+| Link validity | 15% | Wikilinks point to files that exist |
+| Exam markers | 10% | ⭐, `#exam-likely`, Exam Tip callouts present |
+| Course back-link | 10% | Links back to `_Courses/` page |
+| File naming | 5% | Kebab-case convention |
+| Content depth | 15% | Word count (capped at 500 words = full marks) |
+
+### Compare Two Models
+
+```bash
+# Step 1: Process with cheap model, save snapshot
+python notes-collector/scripts/validate.py snapshot vault/ snapshots/haiku-run
+
+# Step 2: Reset vault (keeps state tracking)
+python notes-collector/scripts/manage_state.py reset-vault vault-state.json vault/
+python notes-collector/scripts/manage_state.py reset-state vault-state.json
+
+# Step 3: Re-process same sources with expensive model
+# (drop same files back into sources/, run agent with Opus/Sonnet)
+python notes-collector/scripts/validate.py snapshot vault/ snapshots/opus-run
+
+# Step 4: Compare side by side
+python notes-collector/scripts/validate.py compare snapshots/
+
+# Step 5: Per-file breakdown
+python notes-collector/scripts/validate.py compare snapshots/ --detail
+```
+
+Sample comparison output:
+
+```
+============================================================
+  MODEL COMPARISON
+============================================================
+Metric                        haiku-run    opus-run
+------------------------------------------------------------
+Composite Score                    72.3        89.1
+Frontmatter %                     83.0       100.0
+Template Compliance %             75.0        95.0
+Link Validity %                   60.0        85.0
+Avg Words/Topic                    180         340
+Total Words                       1800        3400
+Topic Files                         10          10
+------------------------------------------------------------
+Composite Delta                              +16.8
+============================================================
+Best: opus-run (89.1/100)
+```
 
 ## Features
 

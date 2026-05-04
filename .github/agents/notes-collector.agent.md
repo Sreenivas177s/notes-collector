@@ -276,8 +276,11 @@ python notes-collector/scripts/manage_state.py add-source vault-state.json "lect
 # Update source status
 python notes-collector/scripts/manage_state.py update-status vault-state.json "lecture-5.pdf" "completed"
 
-# Clean up completed source/extracted files
+# Clean up completed source/extracted files + purge state records
 python notes-collector/scripts/manage_state.py cleanup vault-state.json sources/ extracted/
+
+# Purge completed records from state only (no file deletion)
+python notes-collector/scripts/manage_state.py purge-completed vault-state.json
 
 # Reset state only (keeps vault, clears tracking)
 python notes-collector/scripts/manage_state.py reset-state vault-state.json

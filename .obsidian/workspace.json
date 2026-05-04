@@ -1,0 +1,208 @@
+{
+  "main": {
+    "id": "600c6a048ae46578",
+    "type": "split",
+    "children": [
+      {
+        "id": "892a21d058d8a2ad",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "63ea06f7be7814b0",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "200f7c931e99928d",
+    "type": "split",
+    "children": [
+      {
+        "id": "20e326ef0eb92f08",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "5881dba4b7905a33",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "9732f643ffb7c6c4",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "e34175e4fa817cc4",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "718e012dcf88fe53",
+    "type": "split",
+    "children": [
+      {
+        "id": "762c4262ce46c8d7",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "3a5931388748118f",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "vault/feature-engineering/text-feature-engineering.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks for text-feature-engineering"
+            }
+          },
+          {
+            "id": "254437f22601254d",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "vault/feature-engineering/text-feature-engineering.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links from text-feature-engineering"
+            }
+          },
+          {
+            "id": "20ef935b860d1104",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "5ca35ec1b8c52c81",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "8b1016b6c2681e40",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "vault/feature-engineering/text-feature-engineering.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline of text-feature-engineering"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "63ea06f7be7814b0",
+  "lastOpenFiles": [
+    "vault/Feature Engineering/discretization-and-binning.md",
+    "vault_haiku/_Courses/Feature Engineering.md",
+    "vault_haiku/Feature Engineering/trend-in-time-series.md",
+    "vault_haiku/Feature Engineering/time-series-feature-engineering.md",
+    "vault_haiku/Feature Engineering/tf-idf.md",
+    "vault_haiku/Feature Engineering/text-feature-engineering.md",
+    "vault_haiku/Feature Engineering/seasonality-in-time-series.md",
+    "vault_haiku/Feature Engineering/introduction-to-feature-engineering.md",
+    "vault_haiku/Feature Engineering/handling-numeric-data.md",
+    "vault_haiku/Feature Engineering/feature-selection.md",
+    "vault_haiku/Feature Engineering/feature-redundancy-and-multicollinearity.md",
+    "vault_haiku/Feature Engineering/feature-extraction.md",
+    "vault_haiku/Feature Engineering/feature-construction.md",
+    "vault_haiku/Feature Engineering/discretization-and-binning.md",
+    "vault_haiku/Feature Engineering/dimensionality-reduction-techniques.md",
+    "vault_haiku/Feature Engineering/curse-of-dimensionality.md",
+    "vault_haiku/Feature Engineering/bag-of-words.md",
+    "vault_haiku/_Index.md",
+    "vault_haiku/_Courses",
+    "vault_haiku/Feature Engineering",
+    "vault_haiku",
+    "COMPLETION_STATUS.md",
+    "README.md"
+  ]
+}
