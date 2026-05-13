@@ -1,6 +1,6 @@
 backup/
 sources/
 extracted/
-/vault_*
+/vault*
 **/.venv/
 **/__pycache__/
