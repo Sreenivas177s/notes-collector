@@ -125,6 +125,7 @@ notes-collector/
 │   ├── _Courses/                     ← Course overview pages
 │   └── <course-name>/                ← Topic notes per course
 ├── vault-state.json                  ← Processing state
+├── cli.py                            ← Local mode CLI (no VS Code needed)
 └── README.md                         ← You are here
 ```
 
@@ -160,7 +161,74 @@ Open `vault/` in Obsidian → toggle graph view to see topic connections.
 
 ## Using with Local LM Servers
 
-This agent also works with local models (LM Studio, Ollama, etc.):
+### CLI Mode (No VS Code Required)
+
+The CLI connects directly to any OpenAI-compatible LM server and runs the full pipeline.
+
+#### Setup
+
+```bash
+# Create and activate virtual environment
+python -m venv .venv
+
+# Windows (PowerShell)
+.venv\Scripts\Activate.ps1
+
+# macOS/Linux
+source .venv/bin/activate
+
+# Install the CLI
+pip install -e .
+
+# (Optional) Install markitdown for PDF/PPT extraction
+pip install "markitdown[all]"
+```
+
+After install, the `notes-collector` command is available in any terminal with the venv active.
+
+#### Commands
+
+```bash
+# Process a single file
+notes-collector process sources/lecture-5.pdf --course "Data Structures" --week 5 --trimester 1
+
+# Process all files in sources/
+notes-collector batch --course "Operating Systems" --week 3 --trimester 2
+
+# Check current state
+notes-collector status
+
+# Resume interrupted work
+notes-collector resume
+
+# Score vault quality
+notes-collector validate
+
+# Clean up completed sources
+notes-collector cleanup
+```
+
+#### Server Options
+
+```bash
+# Default: LM Studio on port 8854
+notes-collector process sources/slides.pdf --course "DSA" --week 1 --trimester 1
+
+# Custom server URL (e.g. Ollama)
+notes-collector process sources/slides.pdf --course "DSA" --week 1 --trimester 1 \
+  --base-url http://localhost:11434/v1
+
+# Specific model
+notes-collector process sources/slides.pdf --course "DSA" --week 1 --trimester 1 \
+  --model "google/gemma-4-12b" --base-url http://localhost:1234/v1
+
+# Custom workspace path (if running from a different directory)
+notes-collector --workspace /path/to/notes-collector status
+```
+
+Works with: **LM Studio**, **Ollama**, **vLLM**, **llama.cpp server**, or any OpenAI-compatible endpoint.
+
+### Manual Mode (Paste into LM Chat)
 
 1. Copy the body of `.github/agents/notes-collector.agent.md` (everything below the `---` frontmatter) as your system prompt
 2. Append `notes-collector/references/note-template.md` and `notes-collector/references/vault-structure.md` to the system prompt

@@ -1,0 +1,14 @@
+README.md
+cli.py
+pyproject.toml
+notes-collector/references/note-template.md
+notes-collector/references/vault-structure.md
+notes-collector/scripts/extract.py
+notes-collector/scripts/manage_state.py
+notes-collector/scripts/validate.py
+notes_collector.egg-info/PKG-INFO
+notes_collector.egg-info/SOURCES.txt
+notes_collector.egg-info/dependency_links.txt
+notes_collector.egg-info/entry_points.txt
+notes_collector.egg-info/requires.txt
+notes_collector.egg-info/top_level.txt

@@ -179,8 +179,10 @@
       "bases:Create new base": false
     }
   },
-  "active": "63ea06f7be7814b0",
+  "active": "5881dba4b7905a33",
   "lastOpenFiles": [
+    "vault/Lag-Based Features.md",
+    "vault/Discretization (Binning).md",
     "vault/Feature Engineering/discretization-and-binning.md",
     "vault_haiku/_Courses/Feature Engineering.md",
     "vault_haiku/Feature Engineering/trend-in-time-series.md",

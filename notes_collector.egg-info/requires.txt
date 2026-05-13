@@ -1,0 +1,4 @@
+requests>=2.28
+
+[extract]
+markitdown[all]>=0.1
